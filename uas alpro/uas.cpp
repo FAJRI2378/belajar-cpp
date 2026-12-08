@@ -213,7 +213,7 @@ void ubahBuku(Buku daftarBuku[], int jumlahBuku) {
         cout << "[!] Buku dengan ID " << id << " tidak ditemukan.\n";
         return;
     }
-
+// index (nomor urut posisi elemen di dalam array daftarBuku[]).
     int sedangDipinjam = daftarBuku[idx].stokTotal - daftarBuku[idx].stokTersedia;
     cout << "Data ditemukan: " << daftarBuku[idx].judul << endl;
     daftarBuku[idx].judul       = bacaTeks("Judul Baru           : ");
@@ -244,7 +244,7 @@ void hapusBuku(Buku daftarBuku[], int &jumlahBuku) {
     }
 
     if (daftarBuku[idx].stokTersedia < daftarBuku[idx].stokTotal) {
-        cout << "[!] Buku tidak dapat dihapus karena masih ada eksemplar yang sedang dipinjam!\n";
+        cout << "[!] Buku tidak dapat dihapus karena masih ada buku  yang sedang dipinjam!\n";
         return;
     }
 
@@ -435,16 +435,17 @@ void pinjamBuku(Buku daftarBuku[], int jumlahBuku,
     }
 
     string tglPinjam = bacaTeks("Tanggal Pinjam (YYYY-MM-DD) : ");
-
-    int jmlNol = max(0, 3 - (int)to_string(jumlahTransaksi + 1).length());
-    string idTrx = "T" + string(jmlNol, '0') + to_string(jumlahTransaksi + 1);
+    // 3 = jumlah total kotak yang di sediakan
+    // Menghitung jumlah angka '0' penambal agar nomor urut selalu 3 digit 999
+    int jmlNol = max(0, 3 - (int)to_string(jumlahTransaksi + 1).length());  // Menghitung nomor urut transaksi berikutnya lalu mengubahnya menjadi teks. Misalnya, jika sudah ada 3 transaksi awal, maka transaksi baru adalah nomor 4 ("4").
+    string idTrx = "T" + string(jmlNol, '0') + to_string(jumlahTransaksi + 1); // function jumlah transasksi 
 
     Transaksi trxBaru = {
         idTrx,
         daftarAnggota[idxAnggota].idAnggota,
         daftarBuku[idxBuku].idBuku,
         tglPinjam,
-        "-",
+        "-",                                // belum di kembalikan
         "Dipinjam"
     };
 
@@ -499,6 +500,7 @@ void tampilkanRiwayatTransaksi(Transaksi daftarTransaksi[], int jumlahTransaksi,
          << kolom("Status", 15) << endl;
     garisPembatas(105);
 
+    // index a
     if (jumlahTransaksi == 0) {
         cout << "Belum ada riwayat transaksi.\n";
     } else {
@@ -654,19 +656,25 @@ void urutkanBuku(Buku daftarBuku[], int jumlahBuku) {
     }
 
     // Bubble Sort
+// Mengurutkan array daftarBuku menggunakan algoritma Bubble Sort
     for (int i = 0; i < jumlahBuku - 1; i++) {
+        // Membandingkan pasangan buku yang bersebelahan (indeks j dan j+1)
         for (int j = 0; j < jumlahBuku - i - 1; j++) {
             bool tukar = false;
+
+            // Kriteria 1-3: Urut abjad A-Z (tukar jika elemen kiri lebih besar dari kanan)
             if (kriteria == 1 && toLowerCase(daftarBuku[j].judul) > toLowerCase(daftarBuku[j + 1].judul)) {
                 tukar = true;
             } else if (kriteria == 2 && toLowerCase(daftarBuku[j].penulis) > toLowerCase(daftarBuku[j + 1].penulis)) {
                 tukar = true;
             } else if (kriteria == 3 && toLowerCase(daftarBuku[j].kategori) > toLowerCase(daftarBuku[j + 1].kategori)) {
                 tukar = true;
+            // Kriteria 4: Urut tahun terbaru ke terlama (tukar jika tahun kiri lebih kecil dari kanan)
             } else if (kriteria == 4 && daftarBuku[j].tahunTerbit < daftarBuku[j + 1].tahunTerbit) {
                 tukar = true;
             }
 
+            // Tukar posisi kedua struct Buku menggunakan variabel sementara (temp)
             if (tukar) {
                 Buku temp = daftarBuku[j];
                 daftarBuku[j] = daftarBuku[j + 1];
@@ -810,7 +818,7 @@ int main() {
 
         switch (pilihanUtama) {
             case 1:
-                menuKelolaBuku(daftarBuku, jumlahBuku);
+                menuKelolaBuku(daftarBuku, jumlahBuku); // Memanggil fungsi submenu Kelola Buku sambil mengirimkan array daftarBuku dan variabel jumlahBuku agar dapat ditambah/diubah/dihapus
                 break;
             case 2:
                 menuKelolaAnggota(daftarAnggota, jumlahAnggota, daftarTransaksi, jumlahTransaksi);
@@ -828,9 +836,9 @@ int main() {
                 cout << "\nTerima kasih telah menggunakan Digital Library System.\n";
                 break;
             default:
-                cout << "[!] Pilihan menu tidak tersedia. Silakan coba lagi.\n";
+                cout << "[!] Pilihan menu tidak tersedia. Silakan coba lagi.\n"; // Menangani input angka di luar pilihan menu 0-5
         }
-    } while (pilihanUtama != 0);
+    } while (pilihanUtama != 0); // Terus ulangi menu utama selama pengguna belum memilih 0 (Keluar)
 
     return 0;
 }

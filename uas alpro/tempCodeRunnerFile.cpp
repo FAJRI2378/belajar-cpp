@@ -824,3 +824,15 @@ int main() {
 
     return 0;
 }
+
+
+ /** 
+ start/ bulet terminator (memulai)
+ arrow / panah mengarakan
+   buat if preparation inisialisasi/ pemberian nilai awal
+     ___
+   /____/  data / membaca input dan menampilkan output
+    _____
+   |_____| process = proses pengerjaan
+   
+*/
