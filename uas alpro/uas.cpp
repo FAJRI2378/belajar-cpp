@@ -111,7 +111,7 @@ int cariIndeksAnggotaById(Anggota daftarAnggota[], int jumlahAnggota, string id)
 int cariIndeksTransaksiById(Transaksi daftarTransaksi[], int jumlahTransaksi, string id) {
     for (int i = 0; i < jumlahTransaksi; i++) {
         if (toLowerCase(daftarTransaksi[i].idTransaksi) == toLowerCase(id)) {
-            return i;
+            return i ;
         }
     }
     return -1;
@@ -210,9 +210,10 @@ void ubahBuku(Buku daftarBuku[], int jumlahBuku) {
 
     int idx = cariIndeksBukuById(daftarBuku, jumlahBuku, id);
     if (idx == -1) {
-        cout << "[!] Buku dengan ID " << id << " tidak ditemukan.\n";
+        cout << "[!] Buku dengan ID " << id << " tidak ditemukan.\n"; ////////// 
         return;
     }
+
 // index (nomor urut posisi elemen di dalam array daftarBuku[]).
     int sedangDipinjam = daftarBuku[idx].stokTotal - daftarBuku[idx].stokTersedia;
     cout << "Data ditemukan: " << daftarBuku[idx].judul << endl;

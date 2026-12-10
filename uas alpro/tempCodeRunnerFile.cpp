@@ -829,7 +829,7 @@ int main() {
  /** 
  start/ bulet terminator (memulai)
  arrow / panah mengarakan
-   buat if preparation inisialisasi/ pemberian nilai awal
+   belah ketupat /if /percabangan
      ___
    /____/  data / membaca input dan menampilkan output
     _____
